@@ -27,7 +27,7 @@ dependencyLocking { lockAllConfigurations() }
 dependencies {
   compileOnly("io.papermc.paper:paper-api:26.2.build.111-stable")
 
-  testImplementation(platform("org.junit:junit-bom:5.13.4"))
+  testImplementation(platform("org.junit:junit-bom:6.1.2"))
   testImplementation("org.junit.jupiter:junit-jupiter")
   testImplementation("org.assertj:assertj-core:3.27.4")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
