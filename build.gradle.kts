@@ -5,7 +5,7 @@ plugins {
   java
   jacoco
   checkstyle
-  id("com.diffplug.spotless") version "7.2.1"
+  id("com.diffplug.spotless") version "8.9.0"
   id("com.github.spotbugs") version "6.2.5"
 }
 
