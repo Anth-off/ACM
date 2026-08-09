@@ -1,0 +1,32 @@
+name: Titre de PR
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Ce job ne récupère et n'exécute jamais le code de la PR.
+      - name: Vérifier le titre
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        shell: bash
+        run: |
+          pattern='^(feat|fix|docs|refactor|test|build|ci|chore|perf|revert)(\([a-z0-9._/-]+\))?!?: .+$'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "Le titre ne suit pas Conventional Commits." >&2
+            exit 1
+          fi
+          subject="${TITLE#*: }"
+          if [[ "$AUTHOR" != "dependabot[bot]" && "$subject" =~ ^[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ] ]]; then
+            echo "Le sujet doit commencer par une minuscule." >&2
+            exit 1
+          fi

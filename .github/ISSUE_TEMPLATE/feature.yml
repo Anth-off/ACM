@@ -1,0 +1,63 @@
+name: Demande de fonctionnalité
+description: Proposer un besoin observable et vérifiable côté serveur.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin utilisateur
+      description: Quel problème concret rencontre l'administrateur ou le joueur ?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Fonctionnement actuel
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution envisagée
+    validations:
+      required: true
+  - type: input
+    id: users
+    attributes:
+      label: Utilisateurs concernés
+      placeholder: Administrateurs, modérateurs, joueurs…
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Partie du projet
+      options: [Détection, Sanctions, Pack de ressources, Configuration, Commandes, Documentation, Autre]
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Contraintes et limites côté serveur
+      description: Quel signal Paper peut-il réellement observer ?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      placeholder: "- [ ] …"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considérées
+  - type: checkboxes
+    id: duplicate
+    attributes:
+      label: Vérification des doublons
+      options:
+        - label: J'ai recherché les demandes existantes.
+          required: true

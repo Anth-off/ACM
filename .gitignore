@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Serveur de développement
+run/
+server/
+logs/
+crash-reports/
+plugins/
+world/
+world_nether/
+world_the_end/
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar

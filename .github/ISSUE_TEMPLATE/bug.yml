@@ -1,0 +1,68 @@
+name: Rapport de bug
+description: Signaler un comportement incorrect et reproductible d'ACM.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci de retirer les adresses, UUID, IP, jetons et autres secrets de vos journaux."
+  - type: textarea
+    id: observed
+    attributes:
+      label: Problème observé
+      description: Décrivez précisément ce qui se passe.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      placeholder: "1. Configurer…\n2. Se connecter…\n3. Observer…"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions ACM, Paper et Java
+      placeholder: "ACM 1.0.0, Paper 26.2 build 111, Java 25"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environnement, appareil et OS
+      placeholder: "Serveur Linux, client Windows 11…"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journaux ou diagnostic anonymisés
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Captures
+      description: Glissez les captures utiles après avoir masqué les données personnelles.
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Fréquence
+      options: [Toujours, Souvent, Parfois, Une seule fois]
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vérifications
+      options:
+        - label: J'ai recherché les issues existantes et ce rapport n'est pas un doublon.
+          required: true
+        - label: J'ai retiré tous les secrets et toutes les données personnelles.
+          required: true

@@ -1,0 +1,55 @@
+name: Faux positif
+description: Signaler une action légitime détectée comme suspecte.
+title: "bug(detection): faux positif — "
+labels: ["bug", "false positive", "detection", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "N'envoyez pas d'IP, UUID public, token ou journal brut contenant des données de joueurs."
+  - type: dropdown
+    id: detector
+    attributes:
+      label: Contrôle concerné
+      options: [Mouvement horizontal, Mouvement vertical, Portée de bloc, Pack de ressources, Inconnu]
+    validations:
+      required: true
+  - type: textarea
+    id: legitimate_action
+    attributes:
+      label: Action légitime effectuée
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction minimale
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions ACM, Paper et Java
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte de jeu
+      description: Mode de jeu, effets, véhicule, téléportation, latence et plugins liés.
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Message d'alerte et score, anonymisés
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vérifications
+      options:
+        - label: J'ai testé avec la configuration par défaut ou fourni mes seuils modifiés.
+          required: true
+        - label: J'ai recherché les faux positifs existants.
+          required: true

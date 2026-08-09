@@ -1,0 +1,23 @@
+name: ACM
+version: '${version}'
+main: io.github.n0thytvoff.acm.AcmPlugin
+description: Contrôles anti-triche côté serveur pour Paper.
+author: N0thyTVOff
+website: https://github.com/N0thyTVOff/ACM
+api-version: '26.1'
+load: POSTWORLD
+commands:
+  acm:
+    description: Affiche l'état ou recharge ACM.
+    usage: /acm <status|reload|inspect>
+    permission: acm.admin
+permissions:
+  acm.admin:
+    description: Autorise l'administration du plugin.
+    default: op
+  acm.alerts:
+    description: Affiche les alertes de détection.
+    default: op
+  acm.bypass:
+    description: Ignore les contrôles ACM pour ce joueur.
+    default: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Signaler une vulnérabilité en privé
+    url: https://github.com/N0thyTVOff/ACM/security/advisories/new
+    about: Ne publiez jamais une faille, un exploit ou un secret dans une issue publique.
+  - name: Questions d'utilisation
+    url: https://github.com/N0thyTVOff/ACM/discussions
+    about: Vérifiez la documentation avant de poser une question générale.

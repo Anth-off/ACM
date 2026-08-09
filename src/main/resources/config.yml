@@ -1,0 +1,36 @@
+# ACM ne peut pas inspecter les mods ou packs locaux d'un joueur.
+# Les contrôles ci-dessous analysent uniquement les effets visibles par le serveur.
+
+detection:
+  movement:
+    enabled: true
+    # Valeurs volontairement tolérantes pour limiter les faux positifs.
+    max-horizontal-blocks-per-tick: 1.10
+    max-upward-blocks-per-tick: 1.50
+    points: 4.0
+  reach:
+    enabled: true
+    max-block-distance: 6.50
+    cancel-suspicious-interaction: true
+    points: 6.0
+
+risk:
+  action-threshold: 20.0
+  decay-points-per-second: 0.50
+
+enforcement:
+  kick-enabled: false
+  kick-message: "Connexion interrompue : comportement incompatible avec les règles du serveur."
+
+resource-pack:
+  # URL HTTPS directe du pack approuvé. Laisser vide pour désactiver cette politique.
+  url: ""
+  # Empreinte SHA-1 hexadécimale (40 caractères) du fichier ZIP, jamais un secret.
+  sha1: ""
+  required: false
+  prompt: "Ce serveur utilise un pack de ressources approuvé."
+  kick-on-decline: true
+
+logging:
+  alerts-to-console: true
+  alerts-to-permitted-players: true

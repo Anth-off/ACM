@@ -1,0 +1,48 @@
+name: Compatibilité Paper
+description: Demander ou confirmer le fonctionnement sur une version Paper.
+title: "test(compat): "
+labels: ["compatibility", "paper", "triage"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Version et build Paper exacts
+      placeholder: "26.2 build 111"
+    validations:
+      required: true
+  - type: input
+    id: java
+    attributes:
+      label: Version et distribution Java
+      placeholder: "Temurin 25.0.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Nature du rapport
+      options: [Compatibilité confirmée, Incompatibilité observée, Demande de prise en charge d'une snapshot]
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Scénarios vérifiés
+      description: Chargement, commandes, mouvement, portée, pack et arrêt du serveur.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Résultat et journaux anonymisés
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Sécurité du test
+      options:
+        - label: Le test a été réalisé sur une instance non productive avec sauvegarde.
+          required: true
+        - label: Aucun secret ni donnée personnelle n'est inclus.
+          required: true
