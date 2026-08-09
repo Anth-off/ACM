@@ -6,7 +6,7 @@ plugins {
   jacoco
   checkstyle
   id("com.diffplug.spotless") version "7.2.1"
-  id("com.github.spotbugs") version "6.2.5"
+  id("com.github.spotbugs") version "6.5.10"
 }
 
 group = "io.github.n0thytvoff"
@@ -29,7 +29,7 @@ dependencies {
 
   testImplementation(platform("org.junit:junit-bom:5.13.4"))
   testImplementation("org.junit.jupiter:junit-jupiter")
-  testImplementation("org.assertj:assertj-core:3.27.4")
+  testImplementation("org.assertj:assertj-core:3.27.7")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
