@@ -90,6 +90,13 @@ le mainteneur ne fusionne pas cette Release PR, aucun tag, aucune GitHub Release
 release ne sont produits. Sa fusion manuelle autorise Release Please à créer le tag et la release ;
 la CI est alors rejouée sur ce tag et le JAR validé est joint à la release.
 
+Release Please utilise un secret GitHub Actions nommé `RELEASE_PLEASE_TOKEN`, car GitHub couple
+l'autorisation de créer et celle d'approuver des PR avec le `GITHUB_TOKEN`. Pour conserver
+l'interdiction d'approbation par les workflows, le mainteneur doit créer un jeton finement limité au
+seul dépôt ACM, avec uniquement **Contents: Read and write** et **Pull requests: Read and write**, puis
+l'enregistrer dans **Settings → Secrets and variables → Actions**. Sa valeur ne doit jamais être
+communiquée dans une issue, une PR ou un chat.
+
 ## Sécurité
 
 Ne publiez jamais une vulnérabilité dans une issue. Utilisez le signalement privé indiqué dans

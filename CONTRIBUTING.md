@@ -32,3 +32,8 @@ release et le workflow de tag qui valide puis joint le JAR.
 
 Une PR créée avec `GITHUB_TOKEN` peut ne pas déclencher la CI automatiquement. Dans ce cas, lancez
 manuellement le workflow **CI** sur la branche de la Release PR avant toute fusion.
+
+Le secret `RELEASE_PLEASE_TOKEN` est nécessaire pour créer ou actualiser cette PR tout en laissant
+le `GITHUB_TOKEN` incapable d'approuver des PR. Utilisez un jeton finement limité au dépôt ACM, avec
+seulement les permissions `Contents: Read and write` et `Pull requests: Read and write`. Enregistrez-le
+dans les secrets GitHub Actions, surveillez son expiration et ne copiez jamais sa valeur dans les logs.

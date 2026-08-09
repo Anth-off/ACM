@@ -26,6 +26,7 @@ couverture du domaine ne doit pas descendre sous 80 %. Ne masquer aucun avertiss
 - Conserver Paper en `compileOnly` et éviter toute dépendance d'exécution inutile.
 - Ne jamais inscrire de secret, token, IP privée, donnée joueur ou chemin local dans Git.
 - `config.yml` et `.env.example` ne contiennent que des exemples factices.
+- `RELEASE_PLEASE_TOKEN` est uniquement un secret GitHub Actions ; ne jamais le lire ni l'afficher.
 - Conserver le texte officiel de `LICENSE` intact et le crédit dans `NOTICE`.
 
 ## Autorisation requise

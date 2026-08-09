@@ -17,10 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
+      # Le GITHUB_TOKEN reste en lecture seule et ne peut pas approuver de PR.
+      contents: read
     steps:
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+      - name: Vérifier le jeton dédié
+        env:
+          RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          if test -z "$RELEASE_PLEASE_TOKEN"; then
+            echo "Ajoutez le secret RELEASE_PLEASE_TOKEN avec les permissions Contents et Pull requests en écriture." >&2
+            exit 1
+          fi
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
         with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
